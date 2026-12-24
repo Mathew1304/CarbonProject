@@ -77,3 +77,12 @@ CREATE TABLE IF NOT EXISTS verifications (
   created_at  timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS verifications_org_idx ON verifications(org_id, created_at DESC);
+
+-- The app connects directly as the database owner, which bypasses row-level security.
+-- Turning RLS on with no policies blocks access through Supabase's public REST API (anon key).
+ALTER TABLE organizations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE plants ENABLE ROW LEVEL SECURITY;
+ALTER TABLE entries ENABLE ROW LEVEL SECURITY;
+ALTER TABLE ledger_records ENABLE ROW LEVEL SECURITY;
+ALTER TABLE verifications ENABLE ROW LEVEL SECURITY;

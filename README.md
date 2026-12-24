@@ -50,8 +50,8 @@ Or create your own organization at http://localhost:5173/register and tick "Star
 
 ## Deploy to Vercel with managed Postgres
 
-1. **Create a database.** In Vercel, open Storage and add a Postgres database (Neon), or create one at neon.tech or supabase.com. Copy its connection string. Use the pooled connection string if offered.
-2. **Create the tables.** From your computer, run once:
+1. **Create a database.** The production database is the Supabase project **CarbonProject** (Mumbai, `ap-south-1`), and its tables are already created. In Supabase, open the project, click **Connect**, and copy the **Transaction pooler** connection string (port 6543), with your database password filled in. Vercel functions are pinned to Mumbai (`bom1`) in `vercel.json`, next to the database.
+2. **Create the tables** (already done for CarbonProject; needed only for a new database). From your computer, run once:
    ```bash
    DATABASE_URL="<your production connection string>" npm run db:migrate
    ```
