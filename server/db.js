@@ -8,10 +8,20 @@ function sslFor(url) {
   return { rejectUnauthorized: false }
 }
 
+// DATABASE_URL, or POSTGRES_URL as set by the Supabase/Vercel integration.
+// sslmode in the URL is dropped: node-postgres would treat it as strict certificate checking,
+// which Supabase's pooler fails. TLS is still used (see sslFor).
+function databaseUrl() {
+  const raw = process.env.DATABASE_URL || process.env.POSTGRES_URL
+  if (!raw) throw new Error('DATABASE_URL is not set. Copy .env.example to .env and fill it in.')
+  const u = new URL(raw)
+  u.searchParams.delete('sslmode')
+  return u.toString()
+}
+
 export function getPool() {
   if (!pool) {
-    const url = process.env.DATABASE_URL
-    if (!url) throw new Error('DATABASE_URL is not set. Copy .env.example to .env and fill it in.')
+    const url = databaseUrl()
     // Keep the pool small: on Vercel every function instance opens its own.
     pool = new pg.Pool({ connectionString: url, max: Number(process.env.PG_POOL_MAX || 5), ssl: sslFor(url) })
   }
